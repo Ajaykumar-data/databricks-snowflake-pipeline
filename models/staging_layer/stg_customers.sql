@@ -2,7 +2,7 @@
     config(
         materialized='view',
         transient='false'
-    )
+    ) 
 }}
 
 with source as (
