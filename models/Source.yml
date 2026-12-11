@@ -1,0 +1,10 @@
+
+version: 2
+
+sources:
+  - name: raw 
+    database: GRU
+    schema: RAW 
+    tables:
+      - name: CUSTOMERS
+      - name: ORDERS
