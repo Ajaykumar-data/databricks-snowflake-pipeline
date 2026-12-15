@@ -11,7 +11,10 @@ from {{ ref('stg_customers') }}
 
 {% if is_incremental() %}
 
-where CREATED_DATE > (select dateadd('days',-3,max(CREATED_DATE)) 
-from {{ this }} 
+where CREATED_DATE > (select dateadd(day,-10,max(CREATED_DATE)) 
+from {{ this }} )
 
 {% endif %}
+
+qualify row_number() over(partition by customer_id
+order by created_date desc) = 1
